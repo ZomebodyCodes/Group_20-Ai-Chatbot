@@ -1,7 +1,11 @@
-const express = require('express');
-const cors = require('cors');
-const fs = require('fs');
-const path = require('path');
+import express from 'express';
+import cors from 'cors';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -79,39 +83,16 @@ app.get('/api/topics', (req, res) => {
     }
 });
 
-// POST /api/topics — Append a new fact/topic to responses.json
-app.post('/api/topics', (req, res) => {
-    const { id, keywords, reply, link, linkLabel } = req.body;
 
-    if (!keywords || !reply) {
-        return res.status(400).json({ error: 'Keywords and reply are required.' });
-    }
 
+
+app.get('/api/timeline', (req, res) => {
     try {
         const data = loadResponses();
-
-        const keywordArray = Array.isArray(keywords)
-            ? keywords.map((k) => k.trim().toLowerCase()).filter(Boolean)
-            : keywords
-                .split(',')
-                .map((k) => k.trim().toLowerCase())
-                .filter(Boolean);
-
-        const newTopic = {
-            id: id?.trim() || `custom_${Date.now()}`,
-            keywords: keywordArray,
-            reply: reply.trim(),
-            ...(link?.trim() && { link: link.trim() }),
-            ...(linkLabel?.trim() && { linkLabel: linkLabel.trim() }),
-        };
-
-        data.topics.push(newTopic);
-        fs.writeFileSync(responsesPath, JSON.stringify(data, null, 2), 'utf-8');
-
-        res.status(201).json({ message: 'Lore inscribed.', topic: newTopic });
+        res.json(data.timeline || []);
     } catch (err) {
-        console.error('Error saving new topic:', err);
-        res.status(500).json({ error: 'Failed to save new topic.' });
+        console.error('Error reading timeline from responses.json:', err);
+        res.status(500).json({ error: 'Failed to load timeline.' });
     }
 });
 

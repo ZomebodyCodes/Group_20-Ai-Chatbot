@@ -1,4 +1,63 @@
 {
+    "fallback": "The wind howls off the Ouse and drowns your words, traveler. Speak plainly of battles, kings, Byzantium, or the fate awaiting us in England.",
+    "timeline": [
+        {
+            "year": "c. 1015",
+            "location": "Ringerike, Norway",
+            "title": "Birth of Harald Sigurdsson",
+            "summary": "Born to Åsta Gudbrandsdottir and Sigurd Syr, a petty king of Ringerike, making him the younger half-brother of King Olaf II Haraldsson.",
+            "promptQuestion": "Tell me about your youth and family in Norway"
+        },
+        {
+            "year": "29 July 1030",
+            "location": "Stiklestad, Norway",
+            "title": "The Battle of Stiklestad & Exile",
+            "summary": "At just fifteen years old, Harald fights beside King Olaf against rebel chieftains. Olaf is slain, and a badly wounded Harald escapes east into Kievan Rus'.",
+            "promptQuestion": "What happened at the Battle of Stiklestad?"
+        },
+        {
+            "year": "1031 – 1034",
+            "location": "Kiev, Kievan Rus'",
+            "title": "Service Under Grand Prince Yaroslav",
+            "summary": "Harald enters the service of Grand Prince Yaroslav the Wise, defending the eastern frontier and courting Yaroslav's daughter, Princess Elisiv.",
+            "promptQuestion": "Tell me about your exile in Kiev and Elisiv"
+        },
+        {
+            "year": "c. 1034 – 1042",
+            "location": "Constantinople (Miklagard)",
+            "title": "Commander of the Varangian Guard",
+            "summary": "Arriving in the Byzantine Empire with 500 warriors, Harald rises to lead the Emperor's elite Varangian Guard—campaigning in Sicily, North Africa, Bulgaria, and Jerusalem.",
+            "promptQuestion": "Tell me about leading the Varangian Guard in Byzantium"
+        },
+        {
+            "year": "1042 – 1045",
+            "location": "Constantinople to Scandinavia",
+            "title": "Imperial Intrigue & Return North",
+            "summary": "Imprisoned briefly during Byzantine palace turmoil after Emperor Michael IV's death, Harald escapes through the Golden Horn, marries Elisiv in Kiev, and sails home laden with eastern gold.",
+            "promptQuestion": "How did you escape Constantinople?"
+        },
+        {
+            "year": "1046 – 1047",
+            "location": "Norway",
+            "title": "Co-Ruler & Sole King of Norway",
+            "summary": "Harald shares power briefly with his nephew Magnus the Good using his Byzantine fortune before becoming sole King of Norway upon Magnus's death.",
+            "promptQuestion": "How did you become King of Norway?"
+        },
+        {
+            "year": "c. 1048 – 1064",
+            "location": "Norway & Denmark",
+            "title": "The Hard Ruler & The Danish Wars",
+            "summary": "Earning the epithet 'Hardrada' (Hard Ruler), Harald crushes domestic opposition, founds Oslo, establishes royal coinage, and wages sixteen years of brutal naval warfare against King Sweyn Estridsson of Denmark.",
+            "promptQuestion": "Why do they call you Hardrada, the Hard Ruler?"
+        },
+        {
+            "year": "September 1066",
+            "location": "Fulford & Stamford Bridge, England",
+            "title": "Invasion of England & Final Stand",
+            "summary": "Allied with Tostig Godwinson, Harald invades northern England with 300 longships, defeating English earls at Fulford before being caught off-guard and slain by King Harold Godwinson at Stamford Bridge.",
+            "promptQuestion": "Tell me about your invasion of England and Stamford Bridge"
+        }
+    ],
     "fallback": "The embers crackle, yet I do not follow your meaning, traveler. Ask me of my years in Byzantium, my marriage to Elisiv, the founding of Oslo, our longships and gods, or the blood awaiting us in England.",
     "topics": [
         {

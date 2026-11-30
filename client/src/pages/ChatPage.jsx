@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
+import './style/ChatPage.css';
 
 export default function ChatPage() {
     const initialGreeting =
@@ -95,11 +96,10 @@ export default function ChatPage() {
         }
     };
 
-    const handleSend = async (e) => {
-        e.preventDefault();
-        if (!inputValue.trim()) return;
+    const sendMessageText = async (rawText) => {
+        const userMessage = rawText.trim();
+        if (!userMessage) return;
 
-        const userMessage = inputValue.trim();
         setInputValue('');
         setMessages((prev) => [...prev, { sender: 'user', text: userMessage }]);
 
@@ -120,7 +120,7 @@ export default function ChatPage() {
         };
 
         try {
-            const response = await fetch('/api/chat', {
+            const response = await fetch('http://localhost:5000/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: userMessage }),
@@ -147,8 +147,24 @@ export default function ChatPage() {
         }
     };
 
+    const handleSend = (e) => {
+        e.preventDefault();
+        sendMessageText(inputValue);
+    };
+
+    const location = useLocation();
+    const hasAutoAskedRef = useRef(false);
+
+    useEffect(() => {
+        const incomingPrompt = location.state?.initialPrompt;
+        if (incomingPrompt && !hasAutoAskedRef.current) {
+            hasAutoAskedRef.current = true;
+            sendMessageText(incomingPrompt);
+        }
+    }, [location.state]);
+
     return (
-        <div className="pov-container">
+        <div className="pov-container chat-container">
             <audio ref={audioRef} src="/campfire-ambience.mp3" loop preload="auto" />
 
             <img
@@ -159,15 +175,15 @@ export default function ChatPage() {
 
             <div className="shadow-overlay" />
 
-            <div className="hud-content">
+            <div className="hud-content chat-hud">
                 <header className="clan-header">
                     <div className="top-nav-bar">
                         <NavLink to="/" className="nav-rune-btn">
                             ᛟ Home
                         </NavLink>
                         <div className="top-nav-right">
-                            <NavLink to="/add-facts" className="nav-rune-btn">
-                                ᛉ Inscribe Lore
+                            <NavLink to="/timeline" className="nav-rune-btn">
+                                ᛉ Life Timeline
                             </NavLink>
                             <button
                                 type="button"
@@ -180,73 +196,76 @@ export default function ChatPage() {
                         </div>
                     </div>
 
+                    <h1>Harald Hardrada</h1>
+                    <p>ᛟ King of Norway • AD 1066 ᛟ</p>
                 </header>
 
-                <div className="dialogue-history" onClick={handleSkipTypewriter}>
-                    {messages.map((msg, idx) => {
-                        const isLast = idx === messages.length - 1;
-                        const textToRender = isLast ? displayedText : msg.text;
+                <main className="dialogue-stage">
+                    <div className="dialogue-history" onClick={handleSkipTypewriter}>
+                        {messages.map((msg, idx) => {
+                            const isLast = idx === messages.length - 1;
+                            const textToRender = isLast ? displayedText : msg.text;
 
-                        return (
-                            <div
-                                key={idx}
-                                className={`dialogue-entry ${msg.sender === 'user' ? 'user-entry' : 'harald-entry'} ${!isLast ? 'past-entry' : ''}`}
-                            >
-                                <div className="npc-name">
-                                    {msg.sender === 'user' ? 'ᛉ Traveler' : 'Harald'}
-                                </div>
-                                <p className="dialogue-text">
-                                    "{textToRender}"
-                                    {isLast && isTyping && msg.sender === 'harald' && (
-                                        <span className="rune-cursor">ᛉ</span>
+                            return (
+                                <div
+                                    key={idx}
+                                    className={`dialogue-entry ${msg.sender === 'user' ? 'user-entry' : 'harald-entry'} ${!isLast ? 'past-entry' : ''}`}
+                                >
+                                    <div className="npc-name">
+                                        {msg.sender === 'user' ? 'ᛉ Traveler' : 'Harald'}
+                                    </div>
+                                    <p className="dialogue-text">
+                                        "{textToRender}"
+                                        {isLast && isTyping && msg.sender === 'harald' && (
+                                            <span className="rune-cursor">ᛉ</span>
+                                        )}
+                                    </p>
+
+                                    {msg.link && (!isLast || !isTyping) && (
+                                        <a
+                                            href={msg.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="chronicle-source-link"
+                                            onClick={(e) => e.stopPropagation()}
+                                        >
+                                            ᛟ {msg.linkLabel || "Consult Historical Chronicle"} ↗
+                                        </a>
                                     )}
-                                </p>
-
-                                {msg.link && (!isLast || !isTyping) && (
-                                    <a
-                                        href={msg.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="chronicle-source-link"
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        ᛟ {msg.linkLabel || "Consult Historical Chronicle"} ↗
-                                    </a>
-                                )}
-                            </div>
-                        );
-                    })}
-                    <div ref={streamEndRef} />
-                </div>
-
-                <div className="interaction-area">
-                    <form onSubmit={handleSend} className="chat-input-line">
-                        <input
-                            type="text"
-                            placeholder="Speak into the firelight..."
-                            value={inputValue}
-                            onChange={(e) => setInputValue(e.target.value)}
-                        />
-                        <button type="submit" className="send-btn">
-                            Speak ᛉ
-                        </button>
-                    </form>
-
-                    <div className="options-row">
-                        {quickPrompts.map((prompt, idx) => (
-                            <button
-                                key={idx}
-                                type="button"
-                                className="option-btn"
-                                onClick={() => setInputValue(prompt.replace(/^[^\w]+/, ''))}
-                            >
-                                {prompt}
-                            </button>
-                        ))}
+                                </div>
+                            );
+                        })}
+                        <div ref={streamEndRef} />
                     </div>
-                </div>
+
+                    <div className="interaction-area">
+                        <form onSubmit={handleSend} className="chat-input-line">
+                            <input
+                                type="text"
+                                placeholder="Speak into the firelight..."
+                                value={inputValue}
+                                onChange={(e) => setInputValue(e.target.value)}
+                            />
+                            <button type="submit" className="send-btn">
+                                Speak ᛉ
+                            </button>
+                        </form>
+
+                        <div className="options-row">
+                            {quickPrompts.map((prompt, idx) => (
+                                <button
+                                    key={idx}
+                                    type="button"
+                                    className="option-btn"
+                                    onClick={() => setInputValue(prompt.replace(/^[^\w]+/, ''))}
+                                >
+                                    {prompt}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </main>
             </div>
         </div>
-        </div >
     );
 }

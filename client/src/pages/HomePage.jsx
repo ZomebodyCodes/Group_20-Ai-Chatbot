@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router';
+import './style/HomePage.css';
 
 export default function HomePage() {
     const quickFacts = [
@@ -36,7 +37,7 @@ export default function HomePage() {
         },
         {
             rune: "ᛉ",
-            title: "Inscribe New Lore",
+            title: "Explore the Timeline",
             desc: "Expand the historical archive by adding new trigger keywords and first-person responses directly into the server's knowledge base."
         }
     ];
@@ -70,8 +71,8 @@ export default function HomePage() {
                             <NavLink to="/chat" className="landing-primary-btn">
                                 ᛟ Approach the Fire
                             </NavLink>
-                            <NavLink to="/add-facts" className="option-btn">
-                                ᛉ Inscribe Lore
+                            <NavLink to="/timeline" className="option-btn">
+                                ᛉ Life Timeline
                             </NavLink>
                         </div>
                     </section>

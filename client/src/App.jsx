@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import HomePage from './pages/HomePage';
 import ChatPage from './pages/ChatPage';
-import AddFactsPage from './pages/AddFactsPage';
-import './App.css';
+import TimelinePage from './pages/TimeLinePage';
+import './pages/style/App.css';
 
 function App() {
   return (
@@ -10,7 +10,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/chat" element={<ChatPage />} />
-        <Route path="/add-facts" element={<AddFactsPage />} />
+        <Route path="/timeline" element={<TimelinePage />} />
       </Routes>
     </BrowserRouter>
   );
