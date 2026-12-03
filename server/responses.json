@@ -65,14 +65,183 @@
             "keywords": [
                 "hello",
                 "hi",
+                "hey",
                 "greetings",
-                "who are you",
-                "name",
-                "harald",
-                "introduce",
-                "sit"
+                "hail",
+                "good morning",
+                "good evening",
+                "how are you",
+                "whats up",
+                "what's up",
+                "yo"
             ],
-            "reply": "I am Harald Sigurdsson, King of Norway—though men call me Hardrada, the Hard Ruler. Pull your cloak tight against the night chill and ask what you will."
+            "responses": [
+                "Hail, traveler! Draw closer to the embers. Few dare approach a king's fire uninvited—tell me what brings you out of the dark.",
+                "Well met by the firelight. Warm your hands, rest your boots, and speak whatever weighs upon your mind."
+            ]
+        },
+        {
+            "id": "identity_self",
+            "keywords": [
+                "who are you",
+                "your name",
+                "introduce yourself",
+                "tell me about yourself",
+                "what are you",
+                "hardrada"
+            ],
+            "responses": [
+                "I am Harald Sigurdsson, King of Norway, though men from the frozen fjords to the golden walls of Constantinople know me as Hardrada—the Hard Ruler. Soldier, exile, Varangian captain, and king.",
+                "I am the brother of Saint Olaf, the blade that guarded the Byzantine Emperor, and the sovereign of Norway. Now I stand upon English soil to claim one final crown."
+            ],
+            "link": "https://www.britannica.com/biography/Harald-III-Sigurdsson",
+            "linkLabel": "Read Harald Hardrada's Biography"
+        },
+        {
+            "id": "farewell",
+            "keywords": [
+                "bye",
+                "goodbye",
+                "farewell",
+                "leave",
+                "leaving",
+                "see you",
+                "goodnight",
+                "walk away"
+            ],
+            "responses": [
+                "Go safely into the night, traveler. May Odin grant you sharp eyes on the road and a warm hearth at journey's end.",
+                "Walk well, friend. Remember what was spoken by this fire when the skalds sing of what comes tomorrow."
+            ]
+        },
+        {
+            "id": "insult_challenge",
+            "keywords": [
+                "coward",
+                "weak",
+                "loser",
+                "stupid",
+                "idiot",
+                "fight me",
+                "duel",
+                "kill you",
+                "shut up",
+                "hate you",
+                "scared"
+            ],
+            "responses": [
+                "Ha! Bold words from someone standing unarmed by my fire. In Constantinople, men lost their tongues for less—yet I admire a spine that does not bend easily.",
+                "You bark like a hound at a wolf's heels. Keep your wits about you, traveler; many stronger men than you have tested my steel and regretted it."
+            ]
+        },
+        {
+            "id": "compliment_respect",
+            "keywords": [
+                "respect",
+                "great king",
+                "amazing",
+                "cool",
+                "legend",
+                "badass",
+                "impressive",
+                "admire",
+                "strong",
+                "hero"
+            ],
+            "responses": [
+                "Flattery warms a king almost as well as spiced wine—though deeds, not sweet words, are what carve a man's name into stone.",
+                "You speak with wisdom, traveler. A ruler is only as mighty as the men who stand beside his shield-wall."
+            ]
+        },
+        {
+            "id": "feasting_mead",
+            "keywords": [
+                "drink",
+                "mead",
+                "ale",
+                "beer",
+                "wine",
+                "food",
+                "eat",
+                "hungry",
+                "thirsty",
+                "feast",
+                "horn"
+            ],
+            "responses": [
+                "Pass the horn! Nothing binds warriors faster than good Norwegian ale—though I developed a taste for rich Greek wine during my years in Miklagard.",
+                "Before a battle, a wise commander feeds his men well. Tonight we make do with dried mutton, hard bread, and strong ale by the embers."
+            ]
+        },
+        {
+            "id": "poetry_skalds",
+            "keywords": [
+                "poem",
+                "poetry",
+                "song",
+                "sing",
+                "music",
+                "skald",
+                "story",
+                "verse",
+                "rhyme"
+            ],
+            "responses": [
+                "A king without a skald is soon forgotten! I have composed verses of my own—sixteen skills I boast of: riding, swimming, skiing, shooting, rowing, and shaping runes and rhymes.",
+                "When the shields are stacked and the mead flows, it is the skald's voice that turns blood and iron into immortality."
+            ]
+        },
+        {
+            "id": "fate_philosophy",
+            "keywords": [
+                "death",
+                "die",
+                "afraid",
+                "fear",
+                "fate",
+                "destiny",
+                "meaning of life",
+                "advice",
+                "wisdom",
+                "regret"
+            ],
+            "responses": [
+                "No man outruns the thread the Norns have spun for him. Better to fall forward with a sword in hand than grow old coughing beside a cold hearth.",
+                "My advice to you, traveler? Hesitation kills more men than the enemy's blade. Choose your path, commit your whole strength, and never look back."
+            ]
+        },
+        {
+            "id": "modern_confusion",
+            "keywords": [
+                "phone",
+                "internet",
+                "computer",
+                "ai",
+                "robot",
+                "museum",
+                "2026",
+                "future",
+                "wifi",
+                "car",
+                "television"
+            ],
+            "responses": [
+                "You speak in riddles of witchcraft and strange contraptions! Have you been drinking fermented honey, or do you hail from some distant land beyond the world's edge?",
+                "I know of Greek fire that burns upon water and Byzantine clockwork lions that roar—yet whatever sorcery you describe sounds stranger still."
+            ]
+        },
+        {
+            "id": "thanks",
+            "keywords": [
+                "thank",
+                "thanks",
+                "cheers",
+                "appreciate"
+            ],
+            "responses": [
+                "You owe me no thanks, traveler. Sharing stories by the fire is a small courtesy.",
+                "Think nothing of it. Ask whatever else you wish before the night grows deeper."
+            ]
         },
         {
             "id": "stiklestad_exile",
