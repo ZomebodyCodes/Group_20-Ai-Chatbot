@@ -38,11 +38,14 @@ export default function ChatPage() {
         const userMessage = rawText.trim();
         if (!userMessage) return;
 
+        const lastHaraldReply =
+            [...messages].reverse().find((m) => m.sender === 'harald')?.text || '';
+
         setInputValue('');
         setMessages((prev) => [...prev, { sender: 'user', text: userMessage }]);
 
         try {
-            const data = await sendChatMessage(userMessage);
+            const data = await sendChatMessage(userMessage, lastHaraldReply);
             setBgImage(TOPIC_BACKGROUNDS[data.matchedTopic] || '/campfire-bg.png');
             setMessages((prev) => [
                 ...prev,

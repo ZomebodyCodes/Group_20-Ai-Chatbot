@@ -93,3 +93,15 @@
     border-color: rgba(224, 104, 43, 0.55);
     color: #e0682b;
 }
+
+.timeline-page .clan-header p,
+.timeline-meta,
+.timeline-ask-btn {
+    font-family: var(--font-subtitle);
+}
+
+.timeline-card p {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    line-height: 1.55;
+}
