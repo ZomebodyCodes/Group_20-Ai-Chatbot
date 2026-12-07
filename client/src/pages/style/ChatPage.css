@@ -307,3 +307,15 @@
         width: 100%;
     }
 }
+
+/* Volume Slider control */
+.volume-control {
+    display: inline-flex;
+    align-items: right;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.volume-control input[type="range"] {
+    width: 110px;
+    accent-color: #d98b3a;
+}

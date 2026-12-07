@@ -22,7 +22,7 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   margin-bottom: 14px;
   flex-wrap: wrap;
@@ -30,7 +30,7 @@
 
 .top-nav-right {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -100,4 +100,42 @@
   .top-nav-bar {
     justify-content: center;
   }
+}
+
+/* Volume blocks under the Sound button */
+.audio-control-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.volume-blocks {
+  display: flex;
+  gap: 3px;
+}
+
+.volume-block {
+  flex: 1;
+  height: 12px;
+  padding: 0;
+  background: rgba(15, 10, 7, 0.55);
+  border: 1px solid rgba(209, 184, 148, 0.35);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.volume-block.filled {
+  background: #b89b78;
+  border-color: #b89b78;
+}
+
+.volume-blocks:hover .volume-block.filled {
+  background: #e0682b;
+  border-color: #e0682b;
+  box-shadow: 0 0 6px rgba(224, 104, 43, 0.6);
+}
+
+.volume-block:hover {
+  border-color: #e0682b;
 }
