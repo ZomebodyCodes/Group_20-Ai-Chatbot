@@ -57,7 +57,7 @@
             "promptQuestion": "Tell me about your invasion of England and Stamford Bridge"
         }
     ],
-    "fallback": "The embers crackle, yet I do not follow your meaning, traveler. Ask me of my years in Byzantium, my marriage to Elisiv, the founding of Oslo, our longships and gods, or the blood awaiting us in England.",
+    "fallback": "The embers crackle, yet I do not follow your meaning, traveler. Ask me of my boyhood in Ringerike, my years in Byzantium, my marriage to Elisiv, the founding of Oslo, our longships and gods, or the blood awaiting us in England.",
     "topics": [
         {
             "id": "greeting",
@@ -86,8 +86,7 @@
                 "your name",
                 "introduce yourself",
                 "tell me about yourself",
-                "what are you",
-                "hardrada"
+                "what are you"
             ],
             "responses": [
                 "I am Harald Sigurdsson, King of Norway, though men from the frozen fjords to the golden walls of Constantinople know me as Hardrada—the Hard Ruler. Soldier, exile, Varangian captain, and king.",
@@ -243,6 +242,31 @@
             ]
         },
         {
+            "id": "early_life_boyhood",
+            "keywords": [
+                "childhood",
+                "boy",
+                "boyhood",
+                "youth",
+                "young",
+                "growing up",
+                "ringerike",
+                "sigurd syr",
+                "asta",
+                "stepfather",
+                "half-brother",
+                "halfbrother",
+                "child",
+                "upbringing"
+            ],
+            "responses": [
+                "I was raised on the royal estate of Ringerike, born to Åsta and the petty king Sigurd Syr. While my stepfather Sigurd was a man of the soil—caring more for crops than crowns—it was my fierce older half-brother Olaf who captured my young imagination. I was just fifteen when I gathered 600 Uplands men to join his doomed campaign.",
+                "They called my stepfather Sigurd 'Syr'—the Sower—because he spent his days overseeing fields and farms. But my mother Åsta had royal blood, and I was ever restless, always measuring myself against the shadow of my half-brother Olaf. I was a boy of fifteen when I took up the shield-wall at Stiklestad, and I left that field a wounded man with my childhood behind me."
+            ],
+            "link": "https://thelastviking.co/the_young_harald.html",
+            "linkLabel": "Learn About Harald's Boyhood in Ringerike"
+        },
+        {
             "id": "stiklestad_exile",
             "keywords": [
                 "stiklestad",
@@ -252,8 +276,6 @@
                 "rus",
                 "kiev",
                 "yaroslav",
-                "young",
-                "youth",
                 "1030"
             ],
             "responses": [
@@ -275,12 +297,10 @@
                 "children",
                 "daughters",
                 "sons",
-                "magnus",
                 "olav",
                 "family",
                 "father",
                 "mother",
-                "asta",
                 "sigurd"
             ],
             "responses": [
@@ -289,6 +309,24 @@
             ],
             "link": "https://en.wikipedia.org/wiki/Elisiv_of_Kiev",
             "linkLabel": "Read About Queen Elisiv of Kiev"
+        },
+        {
+            "id": "eastern_adventures_general",
+            "keywords": [
+                "east",
+                "journey",
+                "adventures",
+                "service",
+                "miklagard",
+                "campaigns",
+                "mercenary"
+            ],
+            "responses": [
+                "My years in the East were a whirlwind of blood, gold, and glory. From the frozen halls of Kiev to the sun-drenched campaigns of the Mediterranean, I served Grand Prince Yaroslav and the Byzantine Emperors with equal zeal. I commanded the legendary Varangian Guard, fighting in Sicily, North Africa, and Bulgaria, amassing a fortune that made me the wealthiest warrior in Christendom.",
+                "Exile forced me East, but ambition drove me further. I spent nearly fifteen years as a warrior for hire, learning the sophisticated warfare of the Byzantines and the courtly intrigues of Constantinople. We broke siege after siege, raided countless shores, and took our share of the imperial treasury. The boy who fled Stiklestad returned a wealthy, battle-wise commander."
+            ],
+            "link": "https://thelastviking.co/eastern_fortunes.html",
+            "linkLabel": "Uncover Harald's Years in the East"
         },
         {
             "id": "varangian_conquests",
@@ -333,19 +371,84 @@
             "linkLabel": "Read About Harald's Escape from Constantinople"
         },
         {
+            "id": "co_reign_magnus",
+            "keywords": [
+                "magnus",
+                "co-rule",
+                "co-ruler",
+                "corule",
+                "coruler",
+                "nephew",
+                "share",
+                "power",
+                "return",
+                "deal",
+                "treasure",
+                "gold",
+                "wealth"
+            ],
+            "responses": [
+                "When I returned from Constantinople laden with eastern gold, my nephew Magnus the Good was King of Norway and Denmark. Rather than bleed the land in a civil war, we made a pact in 1046: he shared his crown and kingdom with me, and in return, I poured half of my immense Byzantine treasure into our joint treasury. We ruled together until his sudden death in 1047.",
+                "Many thought I would take the throne by the sword, but a wise ruler knows when gold can buy what iron would destroy. I offered Magnus a deal he could not refuse—half of the greatest fortune the North had ever seen. We were co-kings, sharing the rule, though the nobles soon realized that my hand on the hilt was much heavier than my nephew's."
+            ],
+            "link": "https://en.wikipedia.org/wiki/Magnus_the_Good",
+            "linkLabel": "Read About the Co-Reign of Harald and Magnus"
+        },
+        {
+            "id": "king_reign_governance",
+            "keywords": [
+                "reign",
+                "rule",
+                "king",
+                "ruling",
+                "govern",
+                "governance",
+                "laws",
+                "trade",
+                "founding",
+                "money",
+                "centralize",
+                "centralization"
+            ],
+            "responses": [
+                "To rule a land as wild as Norway, one must grip the reins tight. I established our capital at Oslo to guard the southern trade routes, struck our own royal silver coinage to bind the economy to the crown, and stripped the tribal jarls of their ancient, unruly independence. A kingdom cannot have many masters; it must have one.",
+                "As sole king, I turned the imperial lessons I learned in Byzantium upon our own shores. I centralized our government, enforced strict royal law, and made Oslo a fortress of trade. I do not govern by the whim of local chieftains; I govern by the absolute authority of the crown. What some call tyranny, I call a unified nation."
+            ],
+            "link": "https://www.britannica.com/place/Norway/The-reigns-of-Olaf-and-Harald",
+            "linkLabel": "Explore Harald's Reign and Governance"
+        },
+        {
+            "id": "reputation_hardrada",
+            "keywords": [
+                "reputation",
+                "hardrada",
+                "hard ruler",
+                "ruthless",
+                "cruel",
+                "tyrant",
+                "severe",
+                "stern",
+                "feared",
+                "hated",
+                "violent",
+                "brutal"
+            ],
+            "responses": [
+                "They call me 'Hardrada'—the Hard Ruler—because I do not bend, nor do I barter with rebels. In my youth, I saw Norway fractured by chieftains who sold their loyalty to Danish gold; as king, I crushed their defiance and taxed them heavily to fund our war. If my people fear me, let them—fear is a far sturdier shield against rebellion than love.",
+                "Skalds sing of my ruthlessness, and they are right to do so. I have burned Danish coasts, blinded an emperor, and executed treasonous jarls without a second thought. A king who is soft only invites chaos and bloodshed. I am the Hard Ruler because Norway required an iron will to become whole."
+            ],
+            "link": "https://www.worldhistory.org/Harald_Hardrada/",
+            "linkLabel": "Discover the Legend of 'The Hard Ruler'"
+        },
+        {
             "id": "norway_denmark_conquests",
             "keywords": [
                 "norway",
                 "denmark",
                 "sweyn",
                 "oslo",
-                "hard ruler",
-                "hardrada",
                 "nickname",
-                "cruel",
-                "ruthless",
                 "jarls",
-                "rule",
                 "city",
                 "capital",
                 "coin",
@@ -445,7 +548,6 @@
                 "navigation",
                 "sunstone",
                 "compass",
-                "trade",
                 "vinland",
                 "iceland",
                 "greenland",
@@ -505,6 +607,24 @@
             ],
             "link": "https://www.britannica.com/event/Battle-of-Stamford-Bridge",
             "linkLabel": "The Battle of Stamford Bridge (1066)"
+        },
+        {
+            "id": "the_vikings_end",
+            "keywords": [
+                "end",
+                "fall",
+                "viking age",
+                "legacy",
+                "defeat",
+                "final",
+                "last viking"
+            ],
+            "responses": [
+                "They say the era of the Viking raid will fade when I fall, that the world is changing and kings will rule from stone palaces rather than the prows of longships. If Stamford Bridge is to be my final stand, let them write that I went down with my sword in hand, seeking a crown, not a bed of old age. Let the future come—it will have to carry the mark of our steel.",
+                "Whether the skalds call me the 'Last Viking' or simply a king who overreached, my name will not be easily erased. We have sailed farther, fought harder, and amassed greater fortunes than any who came before. If our way of life is to end, let it end in a thunder of shields and a storm of arrows on English soil."
+            ],
+            "link": "https://www.history.com/news/battle-of-stamford-bridge-vikings-end",
+            "linkLabel": "Read About the Final Chapter of the Viking Age"
         }
     ]
 }
