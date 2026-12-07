@@ -44,4 +44,4 @@ app.get('/api/timeline', (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`Harald Hardrada server running on http://localhost:${PORT}`);
-});
+}); 
