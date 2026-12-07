@@ -28,7 +28,9 @@ export default function ChatPage() {
         latestMessage?.text || '',
         latestMessage?.sender === 'harald'
     );
-    const { audioRef, isPlaying, toggle: toggleAudio } = useAmbientAudio(0.35);
+    const [volume, setVolume] = useState(0.1);
+    const { audioRef, isPlaying, toggle: toggleAudio } = useAmbientAudio(volume);
+    
 
     useEffect(() => {
         streamEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -100,7 +102,7 @@ export default function ChatPage() {
                             { to: '/', label: 'ᛟ Home' },
                             { to: '/timeline', label: 'ᛉ Life Timeline' },
                         ]}
-                        audioControl={{ isPlaying, onToggle: toggleAudio }}
+                        audioControl={{ isPlaying, onToggle: toggleAudio, volume, onVolumeChange: setVolume }}
                     />
                     <h1>Harald Hardrada</h1>
                     <p>ᛟ King of Norway • AD 1066 ᛟ</p>
