@@ -1,30 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
 
+/*
+ * Campfire ambience. It never starts on its own: it only plays after the
+ * Sound button is pressed, and stops when it is pressed again.
+ */
 export function useAmbientAudio(volume = 0.1) {
     const audioRef = useRef(null);
     const [isPlaying, setIsPlaying] = useState(false);
 
-useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = volume;
-
-    const unlockOnInteract = () => {
-        audio.play()
-            .then(() => {
-                setIsPlaying(true);
-                window.removeEventListener('pointerdown', unlockOnInteract);
-            })
-            .catch(() => { });
-    };
-
-    window.addEventListener('pointerdown', unlockOnInteract);
-    return () => window.removeEventListener('pointerdown', unlockOnInteract);
-}, []); // was [volume]
-
-useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = volume;
-}, [volume]);
+    useEffect(() => {
+        if (audioRef.current) audioRef.current.volume = volume;
+    }, [volume]);
 
     const toggle = (e) => {
         e?.stopPropagation();
@@ -35,8 +21,10 @@ useEffect(() => {
             audio.pause();
             setIsPlaying(false);
         } else {
-            audio.play();
-            setIsPlaying(true);
+            audio.volume = volume;
+            audio.play()
+                .then(() => setIsPlaying(true))
+                .catch(() => setIsPlaying(false)); // e.g. file failed to load
         }
     };
 

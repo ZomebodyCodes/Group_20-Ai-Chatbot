@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router';
 import TopNavBar from '../components/TopNavBar';
 import TimelineCard from '../components/TimelineCard';
 import { fetchTimeline } from '../services/api';
-import './style/TimelinePage.css';
+import { useConversationMemory } from '../hooks/useConversationMemory';
+import './style/TimeLinePage.css';
 
 export default function TimelinePage() {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
+    const { memory } = useConversationMemory();
+    const isDiscussed = (event) => (event.topics || []).some((topic) => memory.topicCounts[topic]);
 
     useEffect(() => {
         fetchTimeline()
@@ -44,6 +47,7 @@ export default function TimelinePage() {
                                 <TimelineCard
                                     key={event.title}
                                     event={event}
+                                    discussed={isDiscussed(event)}
                                     onAskHarald={handleAskHarald}
                                 />
                             ))}

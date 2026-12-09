@@ -3,7 +3,8 @@ import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { findBestResponse } from './services/chatMatcher.js';
+import { respond, capMessage } from './services/conversation.js';
+import { logUnanswered } from './services/unansweredLog.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,9 +23,11 @@ function loadResponses() {
 
 app.post('/api/chat', (req, res) => {
     try {
-        const { message = '', lastReply = '' } = req.body;
+        const { message = '', lastReply = '', memory = null } = req.body;
+        const cappedMessage = capMessage(message);
         const knowledgeBase = loadResponses();
-        const result = findBestResponse(message, knowledgeBase, lastReply);
+        const result = respond(cappedMessage, knowledgeBase, memory, String(lastReply));
+        if (result.unanswered) logUnanswered(cappedMessage);
         res.json(result);
     } catch (err) {
         console.error('Error processing chat message:', err);
@@ -44,4 +47,4 @@ app.get('/api/timeline', (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`Harald Hardrada server running on http://localhost:${PORT}`);
-}); 
+});

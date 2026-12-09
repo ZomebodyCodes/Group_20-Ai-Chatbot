@@ -1,39 +1,41 @@
 import { useState, useEffect } from 'react';
 
+/**
+ * Types `text` out one letter at a time. With shouldAnimate false (or the
+ * "Instant" setting) the whole text shows at once. `skip` jumps to the end.
+ */
 export function useTypewriter(text, shouldAnimate, speedMs = 32) {
-    const [displayedText, setDisplayedText] = useState(shouldAnimate ? '' : text);
-    const [isTyping, setIsTyping] = useState(shouldAnimate);
+    // Progress is stored together with the text it belongs to, so a new text starts from 0
+    const [progress, setProgress] = useState({ text: '', count: 0 });
+    const count = progress.text === text ? progress.count : 0;
 
     useEffect(() => {
-        if (!shouldAnimate) {
-            setDisplayedText(text);
-            setIsTyping(false);
-            return;
-        }
-
-        setDisplayedText('');
-        setIsTyping(true);
-        let index = 0;
+        if (!shouldAnimate) return undefined;
 
         const timer = setInterval(() => {
-            index += 1;
-            setDisplayedText(text.slice(0, index));
-
-            if (index >= text.length) {
-                clearInterval(timer);
-                setIsTyping(false);
-            }
+            setProgress((prev) => {
+                const current = prev.text === text ? prev.count : 0;
+                if (current >= text.length) {
+                    clearInterval(timer);
+                    return prev;
+                }
+                return { text, count: current + 1 };
+            });
         }, speedMs);
 
         return () => clearInterval(timer);
     }, [text, shouldAnimate, speedMs]);
 
-    const skip = () => {
-        if (isTyping) {
-            setDisplayedText(text);
-            setIsTyping(false);
-        }
-    };
+    if (!shouldAnimate) {
+        return { displayedText: text, isTyping: false, skip: () => {} };
+    }
 
-    return { displayedText, isTyping, skip };
+    const isTyping = count < text.length;
+    return {
+        displayedText: text.slice(0, count),
+        isTyping,
+        skip: () => {
+            if (isTyping) setProgress({ text, count: text.length });
+        },
+    };
 }

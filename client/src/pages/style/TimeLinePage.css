@@ -75,6 +75,22 @@
     color: #c9a87c;
 }
 
+.timeline-discussed {
+    margin-left: auto;
+    color: #e8b04a;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+}
+
+.timeline-item.discussed .timeline-marker {
+    background: #e0682b;
+    color: #0b0806;
+}
+
+.timeline-item.discussed .timeline-card {
+    border-color: rgba(232, 176, 74, 0.45);
+}
+
 .timeline-card h3 {
     font-size: 1.22rem;
     color: #f5ead8;

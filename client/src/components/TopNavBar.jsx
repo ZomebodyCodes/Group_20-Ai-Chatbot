@@ -1,25 +1,20 @@
 import { NavLink } from 'react-router';
 
+// Page links are grouped together on the left; the sound control sits alone on the right.
 export default function TopNavBar({ links = [], audioControl = null }) {
-    const [primaryLink, ...secondaryLinks] = links;
-
     return (
         <div className="top-nav-bar">
-            {primaryLink && (
-                <NavLink to={primaryLink.to} className="nav-rune-btn">
-                    {primaryLink.label}
-                </NavLink>
-            )}
+            <div className="top-nav-left">
+                {links.map((link) => (
+                    <NavLink key={link.to} to={link.to} className="nav-rune-btn">
+                        {link.label}
+                    </NavLink>
+                ))}
+            </div>
 
-            {(secondaryLinks.length > 0 || audioControl) && (
+            {audioControl && (
                 <div className="top-nav-right">
-                    {secondaryLinks.map((link) => (
-                        <NavLink key={link.to} to={link.to} className="nav-rune-btn">
-                            {link.label}
-                        </NavLink>
-                    ))}
-
-                    {audioControl && (
+                    {(
                         <div className="audio-control-stack">
                             <button
                                 type="button"
