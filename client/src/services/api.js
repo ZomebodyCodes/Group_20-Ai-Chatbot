@@ -1,9 +1,9 @@
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
-export async function sendChatMessage(message, lastReply = '') {
+export async function sendChatMessage(message, lastReply = '', memory = null) {
     const response = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, lastReply }),
+        body: JSON.stringify({ message, lastReply, memory }),
     });
 
     if (!response.ok) {
