@@ -28,6 +28,7 @@
   flex-wrap: wrap;
 }
 
+.top-nav-left,
 .top-nav-right {
   display: flex;
   align-items: flex-start;

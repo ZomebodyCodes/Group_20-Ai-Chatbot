@@ -136,10 +136,23 @@
 }
 
 .npc-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
     font-size: 1.15rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-bottom: 0.35rem;
+}
+
+/* Which part of Harald's life he is talking about */
+.era-tag {
+    font-family: var(--font-subtitle);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: rgba(201, 168, 124, 0.75);
+    white-space: nowrap;
 }
 
 /* Harald: Viking rune font for both his name and spoken dialogue */
@@ -153,7 +166,7 @@
 }
 
 .harald-entry .dialogue-text {
-    font-size: clamp(1.2rem, 1.45vw, 1.35rem);
+    font-size: calc(clamp(1.2rem, 1.45vw, 1.35rem) * var(--text-scale, 1));
     line-height: 1.6;
     letter-spacing: 0.04em;
     color: #f5ead8;
@@ -171,7 +184,7 @@
 }
 
 .user-entry .dialogue-text {
-    font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+    font-size: calc(clamp(1.15rem, 1.4vw, 1.3rem) * var(--text-scale, 1));
     line-height: 1.52;
     color: #f5ead8;
 }
@@ -279,32 +292,377 @@
     transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
-.option-btn:hover {
+.option-btn:hover:not(:disabled) {
     border-color: #e0682b;
     color: #f5ead8;
     background: rgba(224, 104, 43, 0.18);
 }
 
-/* Narrow / phone screen fallback only */
+.option-rune {
+    color: #e0682b;
+    font-size: 1rem;
+    margin-right: 0.15rem;
+}
+
+.option-btn:disabled,
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Background crossfade: the new image fades in over the old one */
+.bg-image.bg-fade-in {
+    animation: bgFadeIn 0.9s ease both;
+}
+
+@keyframes bgFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Small actions under the input: New Traveler, Settings */
+.chat-footer-actions {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.footer-action-btn {
+    background: none;
+    border: none;
+    padding: 0.15rem 0;
+    color: rgba(201, 168, 124, 0.6);
+    font-family: var(--font-subtitle);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.footer-action-btn:hover,
+.footer-action-btn[aria-expanded="true"] {
+    color: #e0682b;
+}
+
+/* Character counter between the text box and the Speak button */
+.char-counter {
+    align-self: center;
+    flex: 0 0 auto;
+    width: 3.1rem;
+    margin: 0 -0.25rem; /* pulls in the gaps so the box and button barely move */
+    text-align: center;
+    font-family: var(--font-subtitle);
+    font-size: 0.66rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: rgba(201, 168, 124, 0.6);
+    transition: color 0.2s ease;
+    user-select: none;
+}
+
+.char-counter.near-cap {
+    color: #e0a34a;
+}
+
+.char-counter.at-cap {
+    color: #f27a3d;
+    font-weight: 600;
+}
+
+/* Settings panel */
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    background: rgba(16, 11, 8, 0.94);
+    border: 1px solid rgba(224, 104, 43, 0.45);
+    border-radius: 4px;
+}
+
+.settings-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.settings-label {
+    font-family: var(--font-subtitle);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #c9a87c;
+    min-width: 7.5rem;
+}
+
+.settings-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.settings-option,
+.settings-close {
+    padding: 0.3rem 0.65rem;
+    background: rgba(26, 19, 14, 0.9);
+    border: 1px solid rgba(209, 184, 148, 0.3);
+    border-radius: 3px;
+    color: #e6d7c3;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.settings-option.selected {
+    background: #e0682b;
+    border-color: #e0682b;
+    color: #0b0806;
+    font-weight: 600;
+}
+
+.settings-close {
+    align-self: flex-end;
+}
+
+/* Historian's note under a reply */
+.historian-note {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border-left: 2px solid rgba(201, 168, 124, 0.5);
+    background: rgba(245, 234, 216, 0.05);
+    font-family: var(--font-body);
+    font-size: calc(1rem * var(--text-scale, 1));
+    line-height: 1.45;
+    color: #d6c8b2;
+}
+
+.historian-label {
+    display: block;
+    font-family: var(--font-subtitle);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c9a87c;
+    margin-bottom: 0.15rem;
+}
+
+/* Glossary: tap or hover a dotted word for its meaning */
+.glossary-term {
+    display: inline;
+    padding: 0;
+    background: none;
+    border: none;
+    border-bottom: 1px dotted rgba(224, 104, 43, 0.8);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: help;
+}
+
+.glossary-term:hover,
+.glossary-term.active {
+    color: #f2a66b;
+}
+
+.glossary-definition {
+    margin-top: 0.45rem;
+    font-family: var(--font-body);
+    font-size: calc(1rem * var(--text-scale, 1));
+    line-height: 1.45;
+    color: #e6d7c3;
+}
+
+.glossary-definition strong {
+    color: #f2a66b;
+}
+
+/* "Did you mean..." suggestions under a reply Harald didn't understand */
+.did-you-mean {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+}
+
+.did-you-mean-label {
+    font-family: var(--font-subtitle);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #c9a87c;
+}
+
+/* Harald's moods: text and colour cues until there is artwork for each expression */
+.mood-tag {
+    font-family: var(--font-subtitle);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    opacity: 0.85;
+}
+
+.harald-entry.mood-bored {
+    border-left-color: #7d7468;
+}
+
+.harald-entry.mood-bored .npc-name,
+.harald-entry.mood-bored .dialogue-text {
+    color: #b8ad9e;
+}
+
+.harald-entry.mood-irritated {
+    border-left-color: #e0452b;
+}
+
+.harald-entry.mood-angry {
+    border-left-color: #d42a1a;
+    background: rgba(40, 10, 6, 0.72);
+}
+
+.harald-entry.mood-furious {
+    border-left: 4px solid #ff2a12;
+    background: rgba(60, 8, 4, 0.8);
+    box-shadow: 0 0 18px rgba(255, 42, 18, 0.25);
+}
+
+.harald-entry.mood-angry .npc-name,
+.harald-entry.mood-furious .npc-name {
+    color: #ff5a3c;
+}
+
+.harald-entry.mood-furious:not(.past-entry) {
+    animation: furyShake 0.45s ease-in-out 1;
+}
+
+.harald-entry.mood-pleased {
+    border-left-color: #e8b04a;
+}
+
+@keyframes furyShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .harald-entry.mood-furious:not(.past-entry) {
+        animation: none;
+    }
+
+    .bg-image.bg-fade-in {
+        animation-duration: 0.01s;
+    }
+}
+
+/* Phone: Harald's face fills the top half, the conversation the bottom half */
 @media (max-width: 640px) {
+    .chat-container,
+    .chat-hud {
+        height: 100vh;
+        height: 100dvh; /* excludes the mobile browser's address bar */
+        min-height: 0; /* the shared 100vh min-height would push the input off-screen */
+    }
+
     .bg-image {
         width: 100%;
-        object-position: center 20%;
+        height: 56%;
+        object-position: 50% 18%;
     }
 
     .shadow-overlay {
-        background: rgba(11, 8, 6, 0.76);
+        background: linear-gradient(180deg,
+                rgba(11, 8, 6, 0.6) 0%,
+                transparent 12%,
+                transparent 38%,
+                rgba(11, 8, 6, 0.88) 50%,
+                #0b0806 56%,
+                #0b0806 100%);
     }
 
     .chat-hud {
-        padding: 1rem 1.25rem 1.5rem;
+        padding: 0.6rem 0.9rem 0.9rem;
     }
 
+    /* Keep the nav to a single slim row so it doesn't cover his face */
+    .chat-hud .top-nav-bar {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        margin-bottom: 0;
+    }
+
+    .chat-hud .top-nav-left,
+    .chat-hud .top-nav-right {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .chat-hud .nav-rune-btn,
+    .chat-hud .audio-toggle-btn {
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        padding: 4px 8px;
+        white-space: nowrap;
+    }
+
+    .chat-hud .volume-blocks {
+        display: none; /* phones have volume buttons */
+    }
+
+    /* The title would sit over his face; "Harald" is on every reply anyway */
     .chat-hud .clan-header h1,
-    .chat-hud .clan-header p,
+    .chat-hud .clan-header p {
+        display: none;
+    }
+
     .dialogue-stage {
-        max-width: 100%;
         width: 100%;
+        max-width: 100%;
+        height: 46%;
+        max-height: 46%;
+        gap: 0.6rem;
+    }
+
+    .dialogue-history {
+        gap: 0.7rem;
+    }
+
+    .dialogue-entry {
+        padding: 0.6rem 0.8rem;
+    }
+
+    .harald-entry .dialogue-text,
+    .user-entry .dialogue-text {
+        font-size: calc(1.02rem * var(--text-scale, 1));
+        line-height: 1.45;
+    }
+
+    .era-tag {
+        font-size: 0.6rem;
+    }
+
+    .npc-name {
+        font-size: 0.95rem;
+    }
+
+    /* Suggestions scroll sideways instead of stacking up */
+    .options-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .options-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .option-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .send-btn {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.95rem;
     }
 }
 
