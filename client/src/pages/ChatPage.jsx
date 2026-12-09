@@ -2,22 +2,44 @@ import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import TopNavBar from '../components/TopNavBar';
 import DialogueEntry from '../components/DialogueEntry';
+import BackgroundCrossfade from '../components/BackgroundCrossfade';
+import SettingsPanel from '../components/SettingsPanel';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { useAmbientAudio } from '../hooks/useAmbientAudio';
+import { useConversationMemory } from '../hooks/useConversationMemory';
+import { useSuggestedPrompts, pickSuggestions } from '../hooks/useSuggestedPrompts';
+import { useChatSettings } from '../hooks/useChatSettings';
+import { useIdleReset } from '../hooks/useIdleReset';
 import { sendChatMessage } from '../services/api';
 import {
-    INITIAL_GREETING,
-    QUICK_PROMPTS,
-    TOPIC_BACKGROUNDS,
+    getGreeting,
+    resolveBackground,
+    DEFAULT_BG,
+    MAX_CHARS,
+    DID_YOU_MEAN_COUNT,
+    IDLE_WARNING_MS,
+    IDLE_RESET_MS,
+    IDLE_WARNING_TEXT,
 } from '../constants/chatConfig';
 import './style/ChatPage.css';
 
+const CHAR_WARNING_FROM = MAX_CHARS - 30; // counter turns orange when getting close
+
+// Replies that should offer a couple of questions to ask instead
+const OFFER_SUGGESTIONS_FOR = new Set(['fallback', 'continuation_exhausted']);
+
 export default function ChatPage() {
-    const [messages, setMessages] = useState([
-        { sender: 'harald', text: INITIAL_GREETING },
+    const { memory, saveMemory, resetMemory } = useConversationMemory();
+    const { prompts, refresh: refreshPrompts, reset: resetPrompts } = useSuggestedPrompts(memory.topicCounts);
+    const { settings, updateSetting, resetSettings, textScale, typingMs } = useChatSettings();
+
+    const [messages, setMessages] = useState(() => [
+        { sender: 'harald', text: getGreeting(memory.name) },
     ]);
     const [inputValue, setInputValue] = useState('');
-    const [bgImage, setBgImage] = useState('/campfire-bg.png');
+    const [bgImage, setBgImage] = useState(DEFAULT_BG);
+    const [isSending, setIsSending] = useState(false);
+    const [showSettings, setShowSettings] = useState(false);
 
     const streamEndRef = useRef(null);
     const hasAutoAskedRef = useRef(false);
@@ -26,48 +48,63 @@ export default function ChatPage() {
     const latestMessage = messages[messages.length - 1];
     const { displayedText, isTyping, skip } = useTypewriter(
         latestMessage?.text || '',
-        latestMessage?.sender === 'harald'
+        latestMessage?.sender === 'harald' && typingMs > 0,
+        typingMs
     );
     const [volume, setVolume] = useState(0.1);
     const { audioRef, isPlaying, toggle: toggleAudio } = useAmbientAudio(volume);
-    
 
     useEffect(() => {
         streamEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages, displayedText]);
 
-    const handleSendText = async (rawText) => {
+    const handleSendText = async (rawText, promptId = null) => {
         const userMessage = rawText.trim();
-        if (!userMessage) return;
+        if (!userMessage || isSending) return;
 
         const lastHaraldReply =
             [...messages].reverse().find((m) => m.sender === 'harald')?.text || '';
 
         setInputValue('');
+        setIsSending(true);
         setMessages((prev) => [...prev, { sender: 'user', text: userMessage }]);
 
         try {
-            const data = await sendChatMessage(userMessage, lastHaraldReply);
-            setBgImage(TOPIC_BACKGROUNDS[data.matchedTopic] || '/campfire-bg.png');
+            const data = await sendChatMessage(userMessage, lastHaraldReply, memory);
+            const nextMemory = data.memory || memory;
+            saveMemory(nextMemory);
+            refreshPrompts(promptId, nextMemory.topicCounts, data.matchedTopic);
+            setBgImage((current) => resolveBackground(data, current));
+
+            const suggestions = OFFER_SUGGESTIONS_FOR.has(data.matchedTopic)
+                ? pickSuggestions(data.suggestTopics || [], nextMemory.lastTopic, nextMemory.topicCounts, DID_YOU_MEAN_COUNT)
+                : [];
+
             setMessages((prev) => [
                 ...prev,
                 {
                     sender: 'harald',
                     text: data.reply || 'The fire crackles, yet no words come.',
+                    topic: data.matchedTopic,
                     link: data.link || null,
                     linkLabel: data.linkLabel || null,
+                    mood: data.mood || null,
+                    historianNote: data.historianNote || null,
+                    suggestions,
                 },
             ]);
         } catch (error) {
             console.error('Error talking to server:', error);
-            setBgImage('/campfire-bg.png');
+            setBgImage(DEFAULT_BG);
             setMessages((prev) => [
                 ...prev,
                 {
                     sender: 'harald',
-                    text: 'The spirits are silent... (Make sure the Express server is running on port 5000)',
+                    text: 'The spirits are silent... (Make sure the Express server is running on port 5001)',
                 },
             ]);
+        } finally {
+            setIsSending(false);
         }
     };
 
@@ -75,6 +112,31 @@ export default function ChatPage() {
         e.preventDefault();
         handleSendText(inputValue);
     };
+
+    // Character cap (the input's maxLength also trims pasted paragraphs)
+    const handleInputChange = (e) => setInputValue(e.target.value.slice(0, MAX_CHARS));
+
+    // Forget everything: for the next visitor at a shared kiosk
+    const handleNewTraveler = () => {
+        resetMemory();
+        resetPrompts();
+        setBgImage(DEFAULT_BG);
+        setInputValue('');
+        setMessages([{ sender: 'harald', text: getGreeting(null) }]);
+    };
+
+    // Kiosk: warn after a quiet spell, then start over (settings too) for the next visitor
+    useIdleReset({
+        active: messages.some((m) => m.sender === 'user'),
+        warnAfterMs: IDLE_WARNING_MS,
+        resetAfterMs: IDLE_RESET_MS,
+        onWarn: () => setMessages((prev) => [...prev, { sender: 'harald', text: IDLE_WARNING_TEXT }]),
+        onReset: () => {
+            handleNewTraveler();
+            resetSettings();
+            setShowSettings(false);
+        },
+    });
 
     useEffect(() => {
         const incomingPrompt = location.state?.initialPrompt;
@@ -84,11 +146,14 @@ export default function ChatPage() {
         }
     }, [location.state]);
 
+    const charCount = inputValue.length;
+    const charCounterClass = charCount >= MAX_CHARS ? ' at-cap' : charCount >= CHAR_WARNING_FROM ? ' near-cap' : '';
+
     return (
-        <div className="pov-container chat-container">
+        <div className="pov-container chat-container" style={{ '--text-scale': textScale }}>
             <audio ref={audioRef} src="/campfire-ambience.mp3" loop preload="auto" />
 
-            <img
+            <BackgroundCrossfade
                 src={bgImage}
                 alt="Sitting across from Harald Hardrada at a crackling campfire"
                 className="bg-image"
@@ -117,6 +182,9 @@ export default function ChatPage() {
                                 isLast={idx === messages.length - 1}
                                 displayedText={displayedText}
                                 isTyping={isTyping}
+                                travelerName={memory.name}
+                                disabled={isSending}
+                                onAsk={(prompt) => handleSendText(prompt.text, prompt.id)}
                             />
                         ))}
                         <div ref={streamEndRef} />
@@ -128,24 +196,62 @@ export default function ChatPage() {
                                 type="text"
                                 placeholder="Speak into the firelight..."
                                 value={inputValue}
-                                onChange={(e) => setInputValue(e.target.value)}
+                                onChange={handleInputChange}
+                                maxLength={MAX_CHARS}
+                                aria-describedby="char-counter"
                             />
-                            <button type="submit" className="send-btn">
+                            <span
+                                id="char-counter"
+                                className={`char-counter${charCounterClass}`}
+                                aria-live="polite"
+                                title={`Harald prefers short questions: ${MAX_CHARS} characters at most`}
+                            >
+                                {charCount}/{MAX_CHARS}
+                            </span>
+                            <button type="submit" className="send-btn" disabled={isSending}>
                                 Speak ᛉ
                             </button>
                         </form>
 
                         <div className="options-row">
-                            {QUICK_PROMPTS.map((prompt) => (
+                            {prompts.map((prompt) => (
                                 <button
-                                    key={prompt}
+                                    key={prompt.id}
                                     type="button"
                                     className="option-btn"
-                                    onClick={() => setInputValue(prompt.replace(/^[^\w]+/, ''))}
+                                    disabled={isSending}
+                                    onClick={() => handleSendText(prompt.text, prompt.id)}
                                 >
-                                    {prompt}
+                                    <span className="option-rune">{prompt.rune}</span> {prompt.text}
                                 </button>
                             ))}
+                        </div>
+
+                        {showSettings && (
+                            <SettingsPanel
+                                settings={settings}
+                                onChange={updateSetting}
+                                onClose={() => setShowSettings(false)}
+                            />
+                        )}
+
+                        <div className="chat-footer-actions">
+                            <button
+                                type="button"
+                                className="footer-action-btn"
+                                onClick={handleNewTraveler}
+                                title="Harald forgets your name and your conversation"
+                            >
+                                ᛞ New Traveler
+                            </button>
+                            <button
+                                type="button"
+                                className="footer-action-btn"
+                                onClick={() => setShowSettings((open) => !open)}
+                                aria-expanded={showSettings}
+                            >
+                                ᚲ Settings
+                            </button>
                         </div>
                     </div>
                 </main>
