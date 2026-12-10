@@ -5,59 +5,208 @@
             "location": "Ringerike, Norway",
             "title": "Birth of Harald Sigurdsson",
             "summary": "Born to Åsta Gudbrandsdottir and Sigurd Syr, a petty king of Ringerike, making him the younger half-brother of King Olaf II Haraldsson.",
-            "promptQuestion": "Tell me about your youth and family in Norway"
+            "promptQuestion": "Tell me about your youth and family in Norway",
+            "topics": ["birth_origins", "early_life_boyhood", "siblings"]
         },
         {
             "year": "29 July 1030",
             "location": "Stiklestad, Norway",
             "title": "The Battle of Stiklestad & Exile",
             "summary": "At just fifteen years old, Harald fights beside King Olaf against rebel chieftains. Olaf is slain, and a badly wounded Harald escapes east into Kievan Rus'.",
-            "promptQuestion": "What happened at the Battle of Stiklestad?"
+            "promptQuestion": "What happened at the Battle of Stiklestad?",
+            "topics": ["stiklestad_exile"]
         },
         {
             "year": "1031 – 1034",
             "location": "Kiev, Kievan Rus'",
             "title": "Service Under Grand Prince Yaroslav",
             "summary": "Harald enters the service of Grand Prince Yaroslav the Wise, defending the eastern frontier and courting Yaroslav's daughter, Princess Elisiv.",
-            "promptQuestion": "Tell me about your exile in Kiev and Elisiv"
+            "promptQuestion": "Tell me how you courted Princess Elisiv",
+            "topics": ["family_elisiv"]
         },
         {
             "year": "c. 1034 – 1042",
             "location": "Constantinople (Miklagard)",
             "title": "Commander of the Varangian Guard",
             "summary": "Arriving in the Byzantine Empire with 500 warriors, Harald rises to lead the Emperor's elite Varangian Guard—campaigning in Sicily, North Africa, Bulgaria, and Jerusalem.",
-            "promptQuestion": "Tell me about leading the Varangian Guard in Byzantium"
+            "promptQuestion": "Tell me about leading the Varangian Guard in Byzantium",
+            "topics": ["varangian_conquests", "eastern_adventures_general"]
         },
         {
             "year": "1042 – 1045",
             "location": "Constantinople to Scandinavia",
             "title": "Imperial Intrigue & Return North",
             "summary": "Imprisoned briefly during Byzantine palace turmoil after Emperor Michael IV's death, Harald escapes through the Golden Horn, marries Elisiv in Kiev, and sails home laden with eastern gold.",
-            "promptQuestion": "How did you escape Constantinople?"
+            "promptQuestion": "How did you escape Constantinople?",
+            "topics": ["byzantine_escape"]
         },
         {
             "year": "1046 – 1047",
             "location": "Norway",
             "title": "Co-Ruler & Sole King of Norway",
             "summary": "Harald shares power briefly with his nephew Magnus the Good using his Byzantine fortune before becoming sole King of Norway upon Magnus's death.",
-            "promptQuestion": "How did you become King of Norway?"
+            "promptQuestion": "How did you become King of Norway?",
+            "topics": ["co_reign_magnus", "king_reign_governance"]
         },
         {
             "year": "c. 1048 – 1064",
             "location": "Norway & Denmark",
             "title": "The Hard Ruler & The Danish Wars",
             "summary": "Earning the epithet 'Hardrada' (Hard Ruler), Harald crushes domestic opposition, founds Oslo, establishes royal coinage, and wages sixteen years of brutal naval warfare against King Sweyn Estridsson of Denmark.",
-            "promptQuestion": "Why do they call you Hardrada, the Hard Ruler?"
+            "promptQuestion": "Why do they call you Hardrada, the Hard Ruler?",
+            "topics": ["reputation_hardrada", "norway_denmark_conquests"]
         },
         {
             "year": "September 1066",
             "location": "Fulford & Stamford Bridge, England",
             "title": "Invasion of England & Final Stand",
             "summary": "Allied with Tostig Godwinson, Harald invades northern England with 300 longships, defeating English earls at Fulford before being caught off-guard and slain by King Harold Godwinson at Stamford Bridge.",
-            "promptQuestion": "Tell me about your invasion of England and Stamford Bridge"
+            "promptQuestion": "Tell me about your invasion of England and Stamford Bridge",
+            "topics": ["england_stamford_bridge", "army_size", "the_vikings_end", "death_prophecy"]
         }
     ],
     "fallback": "The embers crackle, yet I do not follow your meaning, traveler. Ask me of my boyhood in Ringerike, my years in Byzantium, my marriage to Elisiv, the founding of Oslo, our longships and gods, or the blood awaiting us in England.",
+    "anger": {
+        "levels": [
+            [
+                "Again you spit at my fire? My patience is not as deep as the fjords, {name}. Choose your next words with care.",
+                "Twice now you have tested me. Men who tested me thrice in Miklagard did not live to boast of it.",
+                "I let the first insult pass as a jest. I will not mistake the second for one."
+            ],
+            [
+                "Enough! I have hanged jarls for less than the poison you pour into this fire.",
+                "You mistake my hospitality for weakness. The last man who did so is still at the bottom of the Bosporus.",
+                "Every word you spit makes the fire burn hotter, {name}—and I am not the one who will be burned."
+            ],
+            [
+                "SILENCE! I am Harald Sigurdsson, King of Norway, and I will not be mocked like a thrall at my own fire! Not another word from you until you have begged my pardon.",
+                "That is the last insult I will swallow tonight. Speak to me again only to apologise—or take your chances with my axe.",
+                "By Odin's one eye, I have heard enough! Kneel and ask forgiveness, or get out of my sight."
+            ]
+        ],
+        "refusals": [
+            "I do not trade stories with those who spit at my fire. An apology first—then we may speak again.",
+            "Hmph. You think I have forgotten your insults so quickly? Ask my pardon, or sit in silence.",
+            "The words you threw at me still hang in the smoke. Until you take them back, I have nothing for you.",
+            "You ask questions of a king you have just insulted? Say you are sorry, {name}, and mean it."
+        ],
+        "grudgingPrefixes": [
+            "Hmph. I have not forgotten your insolence, but I will answer. ",
+            "Your tongue was sharp a moment ago—let us see if your ears are sharper. ",
+            "Very well. Mind your manners this time. "
+        ],
+        "apologyAccepted": [
+            "Hmph. Words spoken in haste can be taken back by an honest tongue. Your apology is accepted, {name}—sit, and let the fire warm us both again.",
+            "A man who can admit his fault has more courage than one who never does. We are at peace again. Now—ask what you came to ask.",
+            "Well said. I have forgiven Danes for worse, and they burned my ships. Come, the night is still young."
+        ]
+    },
+    "continuation": {
+        "exhausted": [
+            "I have told you all I know of that, {name}. Ask me of something else—there is much more to my saga.",
+            "That is the whole of that tale. Choose another, and I will tell it."
+        ],
+        "nothingYet": [
+            "More of what? We have barely begun, {name}. Ask me something first."
+        ]
+    },
+    "friendship": {
+        "secrets": [
+            "You have shown me respect, {name}, so I will tell you something few know. After Stiklestad I lay hidden in a farmer's hut deep in the forest while my wounds healed. There I made a verse: 'Now I creep from wood to wood, with little honour—yet who knows, my name may be great hereafter.' I was fifteen years old, and I was right.",
+            "Since you are a friend to me now, here is a secret of Miklagard. Three times an emperor died while I served, and each time the Varangians were allowed 'palace-plunder'—to carry off what they could from the treasury. I sent most of my share north to Yaroslav in Kiev for safekeeping. That is how I came home the richest man in the North.",
+            "One more tale, for a good friend. In Sicily we besieged a town whose walls would not break. I had my men catch the small birds that nested in its roofs, tie burning splinters to their backs, and let them go. They flew home to their nests—and the whole town caught fire. Some say it is only a story. I say it worked."
+        ]
+    },
+    "askBack": {
+        "unsure": [
+            "You are not certain? Hmph. A Northman answers plainly—but I will let it pass.",
+            "Neither yes nor no? You would make a fine Byzantine courtier."
+        ],
+        "questions": [
+            {
+                "id": "sea",
+                "afterTopics": ["longships_navigation", "army_size", "camp_location"],
+                "question": "And you, {name}—have you ever been to sea?",
+                "yes": ["Then you know the sea respects no one, king or thrall. Did your stomach hold, or did you feed the fishes? Ha!"],
+                "no": ["Never? Then you have not truly lived. One day, stand at the prow of a ship in a storm—you will feel the gods breathing down your neck."]
+            },
+            {
+                "id": "sword",
+                "afterTopics": ["weapons_warfare", "varangian_conquests", "stiklestad_exile"],
+                "question": "Tell me, have you ever held a sword?",
+                "yes": ["Good. Then you know a blade is heavier than the skalds make it sound—and heavier still after a day of fighting."],
+                "no": ["No shame in it. Most folk live their whole lives without holding steel. Pray you never need to."]
+            },
+            {
+                "id": "verses",
+                "afterTopics": ["poetry_skalds", "jokes", "feasting_mead"],
+                "question": "Do you know any verses yourself?",
+                "yes": ["Then you must recite one for me before the night is out—a king's fire is no place for a shy skald!"],
+                "no": ["A pity. Every Northman should know a few lines—you never know when a king will ask you for one."]
+            },
+            {
+                "id": "fate",
+                "afterTopics": ["christianity", "norse_gods_mythology", "fate_philosophy", "death_prophecy"],
+                "question": "Do you believe in fate, {name}?",
+                "yes": ["Wise. The Norns spin, and we walk the thread. The trick is to walk it boldly."],
+                "no": ["You think you choose your own path? Perhaps in your land you do. Here, even kings bow to the Norns."]
+            },
+            {
+                "id": "travel",
+                "afterTopics": ["eastern_adventures_general", "byzantine_escape", "family_elisiv", "language"],
+                "question": "Have you ever travelled far from your home?",
+                "yes": ["Then you know how the world grows larger with every mile—and home smaller. Miklagard taught me that."],
+                "no": ["Go, while you are young! I was fifteen when I left Norway, and I saw half the world before I returned."]
+            },
+            {
+                "id": "siblings",
+                "afterTopics": ["early_life_boyhood", "siblings", "birth_origins"],
+                "question": "Do you have brothers or sisters of your own?",
+                "yes": ["Guard them well. Blood is the one oath that cannot be broken—though my nephew Magnus and I tested it."],
+                "no": ["Then you had your parents' attention all to yourself. I had to fight for mine."]
+            },
+            {
+                "id": "england",
+                "afterTopics": ["england_stamford_bridge", "william_normandy", "battle_outcome"],
+                "question": "Tell me—do you think I will win England?",
+                "yes": ["Ha! You have good sense. You shall sit beside me at my crowning in York."],
+                "no": ["No? Then you are either a fool or a seer. Pray you are a fool."]
+            },
+            {
+                "id": "eaten",
+                "afterTopics": [],
+                "question": "Have you eaten tonight, {name}?",
+                "yes": ["Good. A full belly makes a patient listener."],
+                "no": ["Then take some bread and mutton—no guest at my fire goes hungry."]
+            }
+        ]
+    },
+    "repeat": [
+        "You have asked me that already, {name}. Did the mead dull your memory, or was my answer not grand enough the first time?",
+        "Again? I have already told you this. The fire may crackle the same tune all night—I will not.",
+        "My skalds would grow bored singing the same verse twice, and so do I. Ask me something new.",
+        "We have walked this path already, {name}. Speak of something else—Byzantium, Elisiv, the longships—anything but this again.",
+        "I answered that not long ago. Are you testing whether an old king's story changes in the retelling?"
+    ],
+    "memory": {
+        "nameLearned": [
+            "{name}... a strong name. Well met, {name}. Sit closer and ask what you will.",
+            "{name}. I will remember it—a king never forgets those who share his fire. Now, what would you know?",
+            "Hail, {name}! A name worth carving on a runestone. Ask, and I will answer."
+        ],
+        "nameChanged": [
+            "{name} now, is it? A Northman may carry many names—I myself am Sigurdsson, Hardrada, and the Varangian. Very well, {name} it is.",
+            "So the traveler has a new name. {name}, then. I shall remember this one instead."
+        ],
+        "nameRecall": [
+            "You are {name}. Do you think an old king's memory as weak as his knees? I have not forgotten.",
+            "{name}, of course. I never forget a face that has shared my fire."
+        ],
+        "nameUnknown": [
+            "You have not yet told me your name, traveler. Speak it, and I will remember it.",
+            "How should I know? You have kept your name hidden from me. Tell me your name, and I will not forget it."
+        ]
+    },
     "topics": [
         {
             "id": "greeting",
@@ -114,22 +263,77 @@
         },
         {
             "id": "insult_challenge",
+            "strictMatch": true,
+            "priority": 3,
             "keywords": [
                 "coward",
-                "weak",
+                "you're weak",
+                "you are weak",
                 "loser",
                 "stupid",
                 "idiot",
+                "moron",
+                "dumb",
+                "dummy",
+                "fool",
+                "clown",
+                "ugly",
+                "fat",
+                "liar",
+                "fraud",
+                "pathetic",
+                "useless",
+                "worthless",
+                "trash",
+                "rubbish",
+                "suck",
+                "you're boring",
+                "you are boring",
+                "you're old",
+                "you are old",
+                "old man",
                 "fight me",
-                "duel",
+                "duel me",
                 "kill you",
                 "shut up",
                 "hate you",
-                "scared"
+                "you're scared",
+                "you are scared",
+                "scaredy",
+                "noob",
+                "fuck",
+                "shit",
+                "bitch",
+                "bastard",
+                "dick",
+                "crap",
+                "piss off"
             ],
             "responses": [
                 "Ha! Bold words from someone standing unarmed by my fire. In Constantinople, men lost their tongues for less—yet I admire a spine that does not bend easily.",
-                "You bark like a hound at a wolf's heels. Keep your wits about you, traveler; many stronger men than you have tested my steel and regretted it."
+                "You bark like a hound at a wolf's heels. Keep your wits about you, traveler; many stronger men than you have tested my steel and regretted it.",
+                "{name}, I have been insulted by emperors, bishops, and Danish kings. You will need sharper words than that to draw blood.",
+                "Careful. A guest by my fire is under my protection—but only for as long as they remember their manners."
+            ]
+        },
+        {
+            "id": "apology",
+            "strictMatch": true,
+            "priority": 3,
+            "keywords": [
+                "sorry",
+                "apologise",
+                "apologize",
+                "apology",
+                "apologies",
+                "forgive me",
+                "my bad",
+                "i didn't mean",
+                "i didnt mean"
+            ],
+            "responses": [
+                "Apologise? You have given me no offence, {name}. Save your sorrow for the English—they will need it.",
+                "There is nothing to forgive. Ask your question freely."
             ]
         },
         {
@@ -187,7 +391,8 @@
             "responses": [
                 "A king without a skald is soon forgotten! I have composed verses of my own—sixteen skills I boast of: riding, swimming, skiing, shooting, rowing, and shaping runes and rhymes.",
                 "When the shields are stacked and the mead flows, it is the skald's voice that turns blood and iron into immortality."
-            ]
+            ],
+            "historianNote": "Harald really was a poet: several verses said to be his still survive, and he kept famous skalds such as Thjodolf Arnorsson at his court."
         },
         {
             "id": "fate_philosophy",
@@ -298,6 +503,9 @@
                 "daughters",
                 "sons",
                 "olav",
+                "kids",
+                "married",
+                "husband",
                 "family",
                 "father",
                 "mother",
@@ -308,7 +516,8 @@
                 "Grand Prince Yaroslav thought an exiled prince too poor for his daughter Elisiv—so I went south and won a fortune fit for an emperor. When I returned to Kiev, none could deny me her hand."
             ],
             "link": "https://en.wikipedia.org/wiki/Elisiv_of_Kiev",
-            "linkLabel": "Read About Queen Elisiv of Kiev"
+            "linkLabel": "Read About Queen Elisiv of Kiev",
+            "historianNote": "Harald also married Tora Torbergsdatter while still married to Elisiv. His sons Magnus and Olaf, both later kings of Norway, were Tora's children; Elisiv gave him two daughters, Maria and Ingegerd."
         },
         {
             "id": "eastern_adventures_general",
@@ -345,12 +554,17 @@
                 "I bled for the Byzantine throne in Bulgaria, Sicily, and Jerusalem—and took a fortune in imperial gold before slipping past the harbor chain in the dead of night."
             ],
             "link": "https://www.ancient-origins.net/history-important-events/vikings-byzantium-varangians-and-their-fearless-conquests-003136",
-            "linkLabel": "Read the Varangian Conquests"
+            "linkLabel": "Read the Varangian Conquests",
+            "historianNote": "Byzantine writers barely mention Harald. Most of his eastern deeds come from the Norse sagas, which often give him credit for victories won by Byzantine generals such as George Maniakes."
         },
         {
             "id": "byzantine_escape",
             "keywords": [
                 "escape",
+                "escape constantinople",
+                "escaped",
+                "flee",
+                "fled",
                 "prison",
                 "dungeon",
                 "chain",
@@ -368,7 +582,8 @@
                 "Empress Zoe and Constantine thought stone cells and iron chains across the Golden Horn could cage a Viking commander. They learned otherwise when my galleys leaped the harbor boom under cover of darkness."
             ],
             "link": "https://story221.anybooks.vn/the-prisoner-who-escaped-constantinople-and-became-norways-greatest-warrior-harald-hardradas-road-from-captive-to-king-was-written-in-blood-and-courage-045/",
-            "linkLabel": "Read About Harald's Escape from Constantinople"
+            "linkLabel": "Read About Harald's Escape from Constantinople",
+            "historianNote": "Only the Norse sagas say Harald blinded the emperor. Byzantine sources describe Emperor Michael V being blinded during the 1042 uprising but do not name Harald, so his part in it is uncertain."
         },
         {
             "id": "co_reign_magnus",
@@ -385,14 +600,16 @@
                 "deal",
                 "treasure",
                 "gold",
-                "wealth"
+                "wealth",
+                "rich"
             ],
             "responses": [
                 "When I returned from Constantinople laden with eastern gold, my nephew Magnus the Good was King of Norway and Denmark. Rather than bleed the land in a civil war, we made a pact in 1046: he shared his crown and kingdom with me, and in return, I poured half of my immense Byzantine treasure into our joint treasury. We ruled together until his sudden death in 1047.",
                 "Many thought I would take the throne by the sword, but a wise ruler knows when gold can buy what iron would destroy. I offered Magnus a deal he could not refuse—half of the greatest fortune the North had ever seen. We were co-kings, sharing the rule, though the nobles soon realized that my hand on the hilt was much heavier than my nephew's."
             ],
             "link": "https://en.wikipedia.org/wiki/Magnus_the_Good",
-            "linkLabel": "Read About the Co-Reign of Harald and Magnus"
+            "linkLabel": "Read About the Co-Reign of Harald and Magnus",
+            "historianNote": "Magnus the Good died in 1047, less than two years into the shared rule. The sources disagree on how: some say illness, others a fall from his horse."
         },
         {
             "id": "king_reign_governance",
@@ -438,7 +655,8 @@
                 "Skalds sing of my ruthlessness, and they are right to do so. I have burned Danish coasts, blinded an emperor, and executed treasonous jarls without a second thought. A king who is soft only invites chaos and bloodshed. I am the Hard Ruler because Norway required an iron will to become whole."
             ],
             "link": "https://www.worldhistory.org/Harald_Hardrada/",
-            "linkLabel": "Discover the Legend of 'The Hard Ruler'"
+            "linkLabel": "Discover the Legend of 'The Hard Ruler'",
+            "historianNote": "The nickname 'Hardrada' comes from the Icelandic sagas, written about 150 years after his death. We cannot be sure anyone called him that while he was alive."
         },
         {
             "id": "norway_denmark_conquests",
@@ -459,7 +677,8 @@
                 "A fractured kingdom invites wolves. I broke the rebellious chieftains, raised Oslo to watch the southern sea, and harried Sweyn's Danish shores until none doubted who wore Norway's crown."
             ],
             "link": "https://en.wikipedia.org/wiki/Magnus_II_of_Norway",
-            "linkLabel": "Explore Norway Under Harald's Dynasty"
+            "linkLabel": "Explore Norway Under Harald's Dynasty",
+            "historianNote": "Harald fought Sweyn of Denmark for about fifteen years but never conquered Denmark; the two kings made peace in 1064. The sagas say Harald founded Oslo around 1049, though archaeology shows people already lived there earlier."
         },
         {
             "id": "christianity",
@@ -599,14 +818,17 @@
                 "crown",
                 "york",
                 "fulford",
-                "seven feet"
+                "seven feet",
+                "why are you here",
+                "what are you doing here"
             ],
             "responses": [
                 "England's crown belongs to me by right of Magnus's pact, and Harold Godwinson is a usurper. With his exiled brother Tostig at my side and three hundred longships behind me, we crushed the northern earls at Fulford and took York. Now we wait near Stamford Bridge in the late September sun—let Godwinson march north if he dares; seven feet of English soil is all he will ever get from me.",
                 "Cnut's son Harthacnut swore a pact with my nephew Magnus—if either died without an heir, the other would inherit both kingdoms. That makes England mine by blood and treaty, and I have come with three hundred ships to claim it."
             ],
             "link": "https://www.britannica.com/event/Battle-of-Stamford-Bridge",
-            "linkLabel": "The Battle of Stamford Bridge (1066)"
+            "linkLabel": "The Battle of Stamford Bridge (1066)",
+            "historianNote": "Harald was killed at Stamford Bridge on 25 September 1066, reportedly by an arrow to the throat. His army was so badly beaten that, according to the chronicles, only about 24 of the 300 ships were needed to carry the survivors home."
         },
         {
             "id": "the_vikings_end",
@@ -625,6 +847,286 @@
             ],
             "link": "https://www.history.com/news/battle-of-stamford-bridge-vikings-end",
             "linkLabel": "Read About the Final Chapter of the Viking Age"
+        },
+        {
+            "id": "birth_origins",
+            "keywords": [
+                "born",
+                "birth",
+                "birthday",
+                "birthplace",
+                "when were you born",
+                "where were you born",
+                "what year were you born",
+                "year were you born",
+                "where are you from",
+                "where do you come from",
+                "hometown",
+                "1015"
+            ],
+            "responses": [
+                "I was born around the year 1015 at Ringerike, in the Uplands of Norway. My mother was Åsta Gudbrandsdatter, and my father Sigurd Syr, a petty king who cared more for his barley than for battle.",
+                "Ringerike, traveler—a land of lakes and forest in the Norwegian Uplands. I came into the world some fifty winters ago, the youngest son of Åsta and Sigurd Syr.",
+                "We Northmen do not feast the day of our birth—we count our lives in winters. I was born at Ringerike around 1015, and I have seen some fifty-one winters since."
+            ],
+            "link": "https://www.britannica.com/biography/Harald-III-Sigurdsson",
+            "linkLabel": "Read Harald Hardrada's Biography"
+        },
+        {
+            "id": "age",
+            "keywords": [
+                "how old",
+                "old are you",
+                "your age",
+                "age",
+                "years old"
+            ],
+            "responses": [
+                "I have seen some fifty-one winters, traveler. Old enough to have outlived emperors, young enough to claim one more crown.",
+                "Fifty winters and one. My beard has gone pale, but my arm still swings a Dane axe as well as any man half my age."
+            ]
+        },
+        {
+            "id": "death_prophecy",
+            "keywords": [
+                "how did you die",
+                "when did you die",
+                "did you die",
+                "how will you die",
+                "your death",
+                "who killed you",
+                "killed you",
+                "arrow",
+                "dead"
+            ],
+            "responses": [
+                "Die? I sit before you warm and breathing, traveler. Yet I have had strange dreams these past nights—of a troll-woman on the shore, and of my brother Olaf warning me that I sail west to meet my end.",
+                "You speak as if my saga were already written. Perhaps where you come from, it is. Tell me nothing—a man should meet his fate with his eyes open.",
+                "If an English arrow finds my throat, let the skalds say I fell as I lived: in the front rank, sword in hand, with my mail shirt left behind at the ships."
+            ],
+            "link": "https://www.britannica.com/event/Battle-of-Stamford-Bridge",
+            "linkLabel": "The Battle of Stamford Bridge (1066)",
+            "historianNote": "Harald died at Stamford Bridge on 25 September 1066. Harold Godwinson's army arrived by surprise on a warm day, and many of the Norwegians had left their armour behind at the ships."
+        },
+        {
+            "id": "battle_outcome",
+            "keywords": [
+                "who won",
+                "did you win",
+                "will you win",
+                "win the battle",
+                "lose the battle",
+                "what happens next",
+                "outcome"
+            ],
+            "responses": [
+                "The battle is not yet fought. Godwinson is far to the south, or so my scouts swear. We have taken York and wait only for hostages—tomorrow should be a quiet day.",
+                "Win? Three hundred ships do not cross the North Sea to lose. Ask me again when England's crown sits upon my head."
+            ]
+        },
+        {
+            "id": "appearance",
+            "keywords": [
+                "how tall",
+                "tall",
+                "height",
+                "look like",
+                "appearance",
+                "beard",
+                "hair",
+                "eyebrow",
+                "eyebrows",
+                "handsome"
+            ],
+            "responses": [
+                "The skalds say I stand five ells tall, a head above any man in my host, and they do not lie by much. My hair and beard are pale, my moustache long, and one brow sits higher than the other. Men say it makes me look forever suspicious. They are right to think so.",
+                "Look well, traveler: taller than most men, with great hands and feet, and a beard grown grey in the service of three kingdoms."
+            ],
+            "historianNote": "Five ells would be about 2.4 metres (nearly 8 feet), which is almost certainly saga exaggeration. Historians agree, though, that Harald was unusually tall."
+        },
+        {
+            "id": "siblings",
+            "keywords": [
+                "siblings",
+                "sibling",
+                "sister",
+                "sisters",
+                "brothers and sisters",
+                "only child"
+            ],
+            "responses": [
+                "My mother Åsta gave Sigurd Syr several children, so I grew up with brothers and sisters at Ringerike. But the brother who shaped my life was my half-brother Olaf, who fell at Stiklestad and is now called a saint.",
+                "I was the youngest of Åsta's sons. They tell a story of when King Olaf visited and glared at us boys: my brothers ran, but I walked up and tugged his moustache. Olaf laughed and said I would be vengeful one day."
+            ]
+        },
+        {
+            "id": "camp_location",
+            "keywords": [
+                "where are we",
+                "where is this",
+                "where are you",
+                "this place",
+                "camp",
+                "camped",
+                "derwent",
+                "yorkshire",
+                "riccall"
+            ],
+            "responses": [
+                "We are camped in the north of England, near York, by the River Derwent. My ships lie at Riccall on the River Ouse, and York has already bent the knee.",
+                "A Norse war-camp in Yorkshire, traveler, in late September of 1066. A short ride to the east lies a little crossing the English call Stamford Bridge."
+            ]
+        },
+        {
+            "id": "year_date",
+            "keywords": [
+                "what year",
+                "which year",
+                "what day",
+                "what month",
+                "date",
+                "when is this",
+                "what time"
+            ],
+            "responses": [
+                "It is the year of our Lord 1066, in the month the English call September. The harvest is in—a good season for war.",
+                "1066, traveler. Mark it well: before winter comes, either I will wear England's crown or the skalds will have a sad song to sing."
+            ]
+        },
+        {
+            "id": "army_size",
+            "keywords": [
+                "how many ships",
+                "how many men",
+                "how many warriors",
+                "how many soldiers",
+                "how big is your army",
+                "army",
+                "soldiers",
+                "troops"
+            ],
+            "responses": [
+                "Some three hundred longships followed my banner from Norway, by way of Orkney, where the jarls added their own men. Thousands of Northmen, and Tostig's men besides.",
+                "Count the ships on the Ouse: three hundred. Count the men: more than the English earls could stand against at Fulford."
+            ],
+            "link": "https://en.wikipedia.org/wiki/Harald_Hardrada%27s_invasion_of_England",
+            "linkLabel": "Harald's Invasion of England"
+        },
+        {
+            "id": "language",
+            "keywords": [
+                "language",
+                "languages",
+                "tongue",
+                "old norse",
+                "what do you speak",
+                "speak greek",
+                "greek",
+                "speak english"
+            ],
+            "responses": [
+                "I speak the Danish tongue, as all Northmen call it, from Norway to Iceland. Ten years in Miklagard taught me enough Greek to command, to bargain, and to curse, and I learned the speech of the Rus' at Yaroslav's court.",
+                "The English of York understand me well enough. Our tongues are cousins, and half their grandfathers were Danes."
+            ],
+            "link": "https://en.wikipedia.org/wiki/Old_Norse",
+            "linkLabel": "About the Old Norse Language",
+            "historianNote": "Old Norse was spoken across Scandinavia and was called the 'Danish tongue'. It was close enough to Old English that speakers could probably understand each other a little."
+        },
+        {
+            "id": "raven_banner",
+            "keywords": [
+                "banner",
+                "flag",
+                "landwaster",
+                "land waster",
+                "raven",
+                "standard",
+                "sigil"
+            ],
+            "responses": [
+                "My banner is Landøyðan, the Land-waster. Men say whoever carries it before them will always have victory.",
+                "Land-waster has flown before me since my days in the East. While it stands, my men stand. Pray you never see it coming over the hill toward you."
+            ],
+            "link": "https://en.wikipedia.org/wiki/Raven_banner",
+            "linkLabel": "The Viking Raven Banner",
+            "historianNote": "The sagas name Harald's banner 'Land-waster', and raven banners are recorded for other Viking leaders too. No Viking banner survives, so nobody knows exactly what Land-waster looked like."
+        },
+        {
+            "id": "william_normandy",
+            "keywords": [
+                "william",
+                "normandy",
+                "norman",
+                "normans",
+                "duke william",
+                "conqueror",
+                "hastings"
+            ],
+            "responses": [
+                "William of Normandy? A duke with a long memory and a short claim. He gathers ships across the narrow sea—let him. By the time he sails, England will already have a king, and it will not be Godwinson.",
+                "Hastings? I know of no battle there, traveler. If the Norman wants England, he will have to take it from me."
+            ],
+            "historianNote": "Three days after Stamford Bridge, William of Normandy landed in the south of England. Harold Godwinson's exhausted army marched south and lost the Battle of Hastings on 14 October 1066."
+        },
+        {
+            "id": "hobbies",
+            "keywords": [
+                "fun",
+                "hobby",
+                "hobbies",
+                "free time",
+                "pastime",
+                "game",
+                "games",
+                "tafl",
+                "hnefatafl",
+                "chess",
+                "hunt",
+                "hunting",
+                "ski",
+                "skiing",
+                "swim",
+                "swimming"
+            ],
+            "responses": [
+                "When the sword rests? I hunt in the forests, ski the winter slopes, and play hnefatafl by the fire—a game of kings and captured pieces, which suits me well.",
+                "I once boasted in verse of my skills: I ride, swim, ski, shoot, row, play the harp, and make poems. There is little a king cannot find time for, if he sleeps less."
+            ]
+        },
+        {
+            "id": "favourites",
+            "strictMatch": true,
+            "keywords": [
+                "favorite",
+                "favourite",
+                "favorite thing",
+                "favourite thing",
+                "like best",
+                "love most",
+                "best thing"
+            ],
+            "responses": [
+                "My favourite? Gold won by my own hand, a fair wind in the sail, and an enemy who does not see me coming.",
+                "Of all the places I have seen, Miklagard is the grandest—but no hall feels as good as a Norwegian longhouse when the snow lies deep."
+            ]
+        },
+        {
+            "id": "jokes",
+            "keywords": [
+                "joke",
+                "jokes",
+                "funny",
+                "laugh",
+                "humour",
+                "humor",
+                "make me laugh"
+            ],
+            "responses": [
+                "Harold Godwinson offered me seven feet of English ground. Generous of him—most men would only offer a grave of six! Ha!",
+                "A Dane, a Swede, and a Norwegian are lost at sea. The Dane prays, the Swede weeps, and the Norwegian steers them home. A Norwegian is never lost, traveler—only exploring.",
+                "How many Danes does it take to hold a ship against me? All of them—and it still is not enough!"
+            ],
+            "historianNote": "The 'seven feet of English ground' line is real saga tradition: Snorri Sturluson wrote that Harold Godwinson offered Harald 'seven feet of English ground, or as much more as he is taller than other men'."
         }
     ]
 }
