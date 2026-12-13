@@ -27,20 +27,20 @@ export default function TopNavBar({ links = [], audioControl = null }) {
 
                             {audioControl.onVolumeChange && (
                                 <div className="volume-blocks" role="group" aria-label="Volume">
-                                    {Array.from({ length: 10 }, (_, i) => {
-                                        const level = Math.round(audioControl.volume * 10);
+                                    {Array.from({ length: 5 }, (_, i) => {
+                                        const level = Math.round(audioControl.volume * 5);
                                         const blockLevel = i + 1;
                                         return (
                                             <button
                                                 key={blockLevel}
                                                 type="button"
                                                 className={`volume-block${blockLevel <= level ? ' filled' : ''}`}
-                                                aria-label={`Volume ${blockLevel * 10}%`}
+                                                aria-label={`Volume ${blockLevel * 20}%`}
                                                 onClick={() =>
                                                     audioControl.onVolumeChange(
                                                         blockLevel === level
-                                                            ? (blockLevel - 1) / 10
-                                                            : blockLevel / 10
+                                                            ? (blockLevel - 1) / 5
+                                                            : blockLevel / 5
                                                     )
                                                 }
                                             />
