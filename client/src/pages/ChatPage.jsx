@@ -73,7 +73,9 @@ export default function ChatPage() {
             const data = await sendChatMessage(userMessage, lastHaraldReply, memory);
             const nextMemory = data.memory || memory;
             saveMemory(nextMemory);
-            refreshPrompts(promptId, nextMemory.topicCounts, data.matchedTopic);
+            // A rate-limited message was never answered, so keep its suggestion button
+            const answeredPromptId = data.matchedTopic === 'rate_limited' ? null : promptId;
+            refreshPrompts(answeredPromptId, nextMemory.topicCounts, data.matchedTopic);
             setBgImage((current) => resolveBackground(data, current));
 
             const suggestions = OFFER_SUGGESTIONS_FOR.has(data.matchedTopic)
@@ -94,13 +96,13 @@ export default function ChatPage() {
                 },
             ]);
         } catch (error) {
-            console.error('Error talking to server:', error);
+            console.error('Error talking to server (is the Express server running on port 5001?):', error);
             setBgImage(DEFAULT_BG);
             setMessages((prev) => [
                 ...prev,
                 {
                     sender: 'harald',
-                    text: 'The spirits are silent... (Make sure the Express server is running on port 5001)',
+                    text: 'The spirits are silent... Please ask a member of staff for help.)',
                 },
             ]);
         } finally {
