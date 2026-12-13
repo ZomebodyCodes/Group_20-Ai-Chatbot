@@ -208,5 +208,5 @@ export function resolveBackground({ matchedTopic, mood }, currentBg) {
 
 // Replies that continue the current scene, so the background stays as it is
 const KEEP_BACKGROUND_TOPICS = new Set([
-    'repeat', 'ask_back_answer', 'continuation', 'continuation_exhausted', 'fallback',
+    'repeat', 'ask_back_answer', 'continuation', 'continuation_exhausted', 'fallback', 'rate_limited',
 ]);
