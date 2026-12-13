@@ -51,7 +51,7 @@ export default function ChatPage() {
         latestMessage?.sender === 'harald' && typingMs > 0,
         typingMs
     );
-    const [volume, setVolume] = useState(0.1);
+    const [volume, setVolume] = useState(0.2);
     const { audioRef, isPlaying, toggle: toggleAudio } = useAmbientAudio(volume);
 
     useEffect(() => {
