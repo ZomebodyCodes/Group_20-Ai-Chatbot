@@ -140,3 +140,34 @@
 .volume-block:hover {
   border-color: #e0682b;
 }
+
+/* Touchscreen: finger-sized hit areas */
+:root { --touch-target: 48px; }
+
+.nav-rune-btn, .audio-toggle-btn, .option-btn, .send-btn,
+.chat-input-line input, .footer-action-btn, .settings-option,
+.settings-close, .chronicle-source-link {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+}
+
+/* Links need flex to use the height and centre their text */
+.nav-rune-btn, .chronicle-source-link {
+  display: inline-flex;
+  align-items: center;
+}
+.chronicle-source-link { border-bottom: none; text-decoration: underline; }
+
+.volume-blocks { gap: 4px; }
+.volume-block { height: var(--touch-target); min-width: var(--touch-target); }
+
+/* Stop the taller buttons pushing things off screen */
+@media (min-width: 641px) {
+  .chat-hud .dialogue-stage { flex: 0 1 auto; min-height: 0; max-height: none; }
+  .chat-hud .dialogue-history { min-height: 0; }
+}
+
+@media (max-width: 640px) {
+  :root { --touch-target: 44px; }
+  .chat-hud .dialogue-stage { height: 54%; max-height: 54%; }
+}
