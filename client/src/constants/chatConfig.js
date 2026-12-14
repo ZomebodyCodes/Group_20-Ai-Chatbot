@@ -136,9 +136,9 @@ export const MOOD_LABELS = {
     pleased: 'pleased',
 };
 
-export const DEFAULT_BG = '/campfire-bg.png';
+export const DEFAULT_BG = '/campfire_basic_gif.mp4';
 export const FIERCE_BG = '/campfire-fierce.png';
-export const WARM_BG = '/campfire-warm.png';
+export const WARM_BG = '/campfire_warm_gif.mp4';
 
 export const TOPIC_BACKGROUNDS = {
     // Youth & Stiklestad (Age 15)
@@ -146,10 +146,10 @@ export const TOPIC_BACKGROUNDS = {
     stiklestad_exile: '/bg-boy-15.jpg',
 
     // Eastern Campaigns & Varangian Guard
-    eastern_adventures_general: '/bg-varangian.jpg',
-    varangian_conquests: '/bg-varangian.jpg',
-    byzantine_escape: '/bg-varangian.jpg',
-    family_elisiv: '/bg-varangian.jpg',
+    eastern_adventures_general: '/varangian_gif.mp4',
+    varangian_conquests: '/varangian_gif.mp4',
+    byzantine_escape: '/varangian_gif.mp4',
+    family_elisiv: '/varangian_gif.mp4',
 
     // Crowned King of Norway & Governance
     co_reign_magnus: '/bg-crowned.jpg',
