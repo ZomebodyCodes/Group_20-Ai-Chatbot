@@ -310,6 +310,21 @@
     cursor: wait;
 }
 
+/* Animated backgrounds: a wrapper takes the .bg-image box, the two looping copies fill it */
+.bg-image.bg-video {
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: inherit; /* follows .bg-image, including the phone layout */
+}
+
 /* Background crossfade: the new image fades in over the old one */
 .bg-image.bg-fade-in {
     animation: bgFadeIn 0.9s ease both;
