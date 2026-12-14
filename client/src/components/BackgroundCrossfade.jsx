@@ -1,8 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
+import SeamlessLoopVideo from './SeamlessLoopVideo';
+
+const isVideo = (src) => /\.(mp4|webm)$/i.test(src);
 
 /**
- * Background image that fades smoothly into the next one instead of switching instantly.
- * The new image is loaded first, then laid on top of the old one and faded in;
+ * Background (image or looping video) that fades smoothly into the next one instead of
+ * switching instantly. The new background is loaded first, then laid on top of the old one and faded in;
  * once the fade finishes the old image is removed.
  */
 export default function BackgroundCrossfade({ src, alt, className }) {
@@ -21,6 +24,23 @@ export default function BackgroundCrossfade({ src, alt, className }) {
             // Keep only the image currently on screen underneath the new one
             setLayers((prev) => [...prev.slice(-1), { src, id }]);
         };
+        if (isVideo(src)) {
+            const preload = document.createElement('video');
+            preload.muted = true;
+            preload.preload = 'auto';
+            preload.oncanplaythrough = addLayer;
+            preload.onerror = addLayer;
+            preload.src = src;
+            preload.load();
+            return () => {
+                cancelled = true;
+                preload.oncanplaythrough = null;
+                preload.onerror = null;
+                preload.removeAttribute('src');
+                preload.load();
+            };
+        }
+
         const preload = new Image();
         preload.onload = addLayer;
         preload.onerror = addLayer;
@@ -36,13 +56,25 @@ export default function BackgroundCrossfade({ src, alt, className }) {
     return layers.map((layer, i) => {
         const isTop = i === layers.length - 1;
         const isFadingIn = isTop && layers.length > 1;
+        const layerClass = `${className}${isFadingIn ? ' bg-fade-in' : ''}`;
+        if (isVideo(layer.src)) {
+            return (
+                <SeamlessLoopVideo
+                    key={layer.id}
+                    src={layer.src}
+                    label={isTop ? alt : ''}
+                    className={layerClass}
+                    onAnimationEnd={isFadingIn ? handleFadeEnd : undefined}
+                />
+            );
+        }
         return (
             <img
                 key={layer.id}
                 src={layer.src}
                 alt={isTop ? alt : ''}
                 aria-hidden={!isTop}
-                className={`${className}${isFadingIn ? ' bg-fade-in' : ''}`}
+                className={layerClass}
                 onAnimationEnd={isFadingIn ? handleFadeEnd : undefined}
             />
         );
